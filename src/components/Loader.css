@@ -1,0 +1,162 @@
+@property --portal-size {
+    syntax: '<length>';
+    initial-value: 0px;
+    inherits: false;
+}
+
+.loader-screen {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #0B1120;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 99999;
+    overflow: hidden;
+
+    -webkit-mask-image: radial-gradient(
+        circle at center,
+        transparent 0,
+        transparent var(--portal-size),
+        black calc(var(--portal-size) + 1px)
+    );
+
+    mask-image: radial-gradient(
+        circle at center,
+        transparent 0,
+        transparent var(--portal-size),
+        black calc(var(--portal-size) + 1px)
+    );
+
+    animation: portalReveal 1.3s ease-in 1.7s forwards;
+}
+
+.loader-name {
+    display: flex;
+    align-items: center;
+    color: #FFFFFF;
+
+    font-size: clamp(50px, 10vw, 100px);
+    font-weight: 800;
+    letter-spacing: 8px;
+
+    animation: nameZoom 1.7s ease-in forwards;
+}
+
+.loader-o {
+    display: inline-block;
+    color: #38BDF8;
+
+    transform-origin: center;
+    animation: oZoom 1.0s ease-in forwards;
+
+    text-shadow: 0 0 20px #38BDF8;
+}
+
+.loader-dot {
+    color: #38BDF8;
+}
+
+.loader-text {
+    position: absolute;
+    top: calc(50% + 85px);
+
+    color: #94A3B8;
+    font-size: 12px;
+    letter-spacing: 4px;
+
+    animation: textFade 1.5s ease forwards;
+}
+
+/* Name animation */
+
+@keyframes nameZoom {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    60% {
+        transform: scale(1.5);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+}
+
+/* Letter O animation */
+
+@keyframes oZoom {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.8);
+    }
+
+    100% {
+        transform: scale(4);
+    }
+}
+
+/* Circular portal reveal */
+
+@keyframes portalReveal {
+    from {
+        --portal-size: 0px;
+    }
+
+    to {
+        --portal-size: 150vmax;
+    }
+}
+
+/* Welcome text */
+
+@keyframes textFade {
+    0%, 60% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 576px) {
+
+    .loader-name {
+        letter-spacing: 4px;
+    }
+
+    .loader-text {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .loader-screen,
+    .loader-name,
+    .loader-o,
+    .loader-text {
+        animation-duration: 0.01ms;
+    }
+
+    .loader-screen {
+        animation-delay: 0ms;
+    }
+}

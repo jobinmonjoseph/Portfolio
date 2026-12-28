@@ -1,0 +1,22 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    background: #0B1120;
+}
+
+body {
+    background: #0B1120 !important;
+    color: #FFFFFF;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+#root {
+    min-height: 100vh;
+    background: #0B1120;
+}
